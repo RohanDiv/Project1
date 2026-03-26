@@ -1,0 +1,649 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+#wrapper{
+    width:100vw;
+}
+:root{
+    /* Fonts */
+    --font-primary:"Poppins";
+    --font-heading:"Raleway";
+    --font-hightlight:"Dancing Script";
+    /* Color Schemes */
+    --color-primary:#301A4B;
+    --color-secondary:#FEEAEC;
+    --color-accent:#fffade;
+    --color-highlight:#4f3c91;
+    --color-text:#7E8287;
+    /* Images */
+    --Image-Home-Banner:url(https://images.unsplash.com/photo-1617463874381-85b513b3e991?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    --Image-About-Banner:url(https://images.unsplash.com/photo-1579254216656-3c0c16a3bdd6?q=80&w=1228&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    --Image-Contact-Banner:url(https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    --photography-image:url(https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    --event-image:url(https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    --catering-image:url(https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+
+}
+body{
+    font-family:'Poppins';
+    overflow-x: hidden;
+    font-size: 1.4rem;
+}
+a{
+    text-decoration: none;
+    color: #fff;
+    display: inline-block;
+    outline: none;
+    font:'Lato';
+}
+ul{
+    list-style-type: none;
+}
+
+/* ----------------------- */
+/* Utility Classes */
+/* ----------------------- */
+.current{
+    background-color: var(--color-secondary);
+    color:var(--color-primary);
+    font-weight: 500;
+}
+.container-lg{
+    width:100%;
+    padding:2rem 5rem;
+    margin: 4rem 0;
+}
+.container-verti{
+    display: flex;
+    flex-direction: column;
+    gap:1.4rem;
+}
+.visually-hidden{
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+/* Utility Class for Buttons */
+.btn{
+    padding:.8rem 2.5rem;
+    background-color: var(--color-primary);
+    font-weight: 500;
+    position:relative;
+    z-index:1;
+    color:var(--color-secondary);
+}
+.btn::after{
+    content:"";
+    width:100%;
+    height: 100%;
+    position:absolute;
+    top:0;
+    left:0;
+    background-color: var(--color-secondary);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: .8s;
+}
+.btn:hover::after{
+    transform: scaleX(1);   
+}
+.btn:hover{
+    color: var(--color-primary);
+}
+/* Utility Class for Shadows */
+.shadow::after{
+    content:"";
+    width:100%;
+    height:100%;
+    position: absolute;
+    background-color: rgba(0,0,0,0.5);
+    z-index:-1;
+}
+/* Utility Class for Heading */
+.heading{
+    font-size:2.5rem;
+    font-family: 'Raleway';
+    user-select: none;
+    color:rgb(126, 130, 135);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .05rem;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.heading-lt{
+    font-size:2.5rem;
+    font-family: 'Raleway';
+    user-select: none;
+    color:rgb(126, 130, 135);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .05rem;
+    text-align: start;
+    margin-bottom: 4rem;
+}
+/* Utility Class for Logo */
+.logo{
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    font-family: 'Dancing Script';
+    user-select:none;
+    font-size: 1.3rem;
+}
+/* Utility Class for navigation links */
+.nav-links{
+    display:flex;
+    gap:20px;
+    font-size: 1.2rem;
+    letter-spacing: .1rem;
+}
+.nav-item a{
+    padding:10px 50px;
+}
+/* Utility Classes for Animations */
+.appearheading{
+    animation-name:appear;
+    animation-duration:.8s;
+    animation-timing-function: ease-in-out;
+    animation-delay: .2s;
+    animation-fill-mode: backwards;
+}
+.appear{
+    animation-name:appear;
+    animation-timing-function:linear;
+    animation-fill-mode:backwards;
+    animation-timeline:view();
+    animation-range-start: 30px;
+    animation-range-end:300px;
+}
+.appearright{
+    animation: appearright;
+    animation-timing-function:ease-in;
+    animation-fill-mode:backwards;
+    animation-timeline:view();
+    animation-range-start:0;
+    animation-range-end:400px;
+}
+.appearleft{
+    animation-name: appearleft;
+    animation-timing-function: linear;
+    animation-fill-mode: backwards;
+    animation-timeline: view();
+    animation-range-start:0;
+    animation-range-end: 400px;
+}
+.fadein{
+    animation-name:fadein;
+    animation-timing-function:linear;
+    animation-fill-mode:backwards;
+    animation-timeline:view();
+    animation-range-start: 30px;
+    animation-range-end:350px;
+}
+.textfade{
+    animation-name:textfade;
+    animation-timing-function:linear;
+    animation-fill-mode:backwards;
+    animation-timeline:view();
+    animation-range-start:150px;
+    animation-range-end:350px;
+}
+/* --------------------------------- */
+/* Header and Banner Section */
+.container{
+    width:100%;
+    background-color: var(--color-primary);
+}
+header{
+    max-width:90vw;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+    color:var(--color-secondary);
+    padding:1rem 0;
+}
+header h2{
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Raleway';
+    font-weight: 500;
+}
+header h3{
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+.hero{
+    width:100%;
+    height:85vh;
+    background-size: cover;
+    background-position: bottom;
+    position: relative;
+    z-index:1;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.index .hero{
+    background-image: var(--Image-Home-Banner);
+}
+.hero-desc{
+    width:100%;
+    color:#fff;
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    animation: appear .8s ease-in-out .2s;
+    animation-fill-mode: backwards;
+}
+.index .hero-desc{
+    align-items:center;
+}
+.hero-desc > h1{
+    font-size:4.1rem;
+    text-shadow: 0px 0px 15px rgba(255,255,255,0.2);
+    font-family: 'Raleway';
+}
+.hero-desc > p{
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: .05rem;
+}
+/* Statistics Section */
+.stats{
+    width:100%;
+    padding:2rem 6rem;
+    margin: 5rem 0;
+    color: var(--color-highlight);
+}
+.stats .heading{
+    text-align: center;
+    border-bottom: 1px solid rgba(0,0,0,0.4);
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+.stats-container{
+    display:flex;
+    justify-content: space-around;
+}
+.stat-number{
+    font-size: 5rem;
+    font-weight: 300;
+    margin-bottom: .3rem;
+    text-align: center;
+}
+.stat-label{
+    font-size: 1.4rem;
+    margin-bottom: .5rem;
+}
+/* Intro Section */
+.intro,.client-testimonials{
+    width:100%;
+    padding:5rem 6rem;
+    margin: 4rem 0;
+    background-color: var( --color-accent);
+}
+.intro h2{
+    margin-bottom: 2rem;
+    color:var(--color-highlight);
+    text-align: start;
+}
+.intro p{
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+/* Service Section */
+.card-container{
+    display: flex;
+    padding:1rem 4rem;
+    margin: 2rem 0;
+    gap:20px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+.card-container h3{
+    font-family: 'Raleway';
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+}
+.card{
+    width:360px;
+    height:300px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.4);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.card-text{
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    padding:1.8rem 2rem;
+    color: #fff;
+    transition: all 0.4s linear;
+    z-index: 2;
+}
+.card::after{
+    border-radius: 15px;
+    opacity: 0;
+    visibility: hidden;
+    z-index:1;
+    transition: all 0.4s linear;
+}
+.photography{
+    background-image: var(--photography-image);
+}
+.event{
+    background-image: var(--event-image);
+}
+.caterging{
+    background-image: var(--catering-image);
+}
+.card:hover > .card-text,
+.card:hover::after{
+    opacity: 1;
+    visibility: visible;
+}
+/* Client Testimonials */
+.client-testimonials{
+    width: 100%;
+    margin-bottom: 0;
+    background-color:  var(--color-accent);
+}
+.client-testimonials .heading{
+    color:var(--color-highlight);
+    font-size: 2rem;
+    margin-bottom: 1.4rem;
+}
+.client-testimonials .sub-heading{
+    color:var(--color-highlight);
+    text-align:center;
+    font-weight: 500;
+    font-family: 'Raleway';
+    font-size: 3rem;
+    margin-bottom: 2.5rem;
+}
+.testimonials-container{
+    display: flex;
+    justify-content: space-between;
+    margin: 3rem 0;
+}
+.testimonial{
+    color:var(--color-highlight);
+    border: 5px solid var(--color-highlight);
+    border-radius: 20px;
+    width:320px;
+    text-align: start;
+    position: relative;
+    padding: 2.5rem 2rem;
+}
+.testimonial::before{
+    content:"\f10d";
+    font-family: "FontAwesome";
+    position: absolute;
+    font-size: 2rem;
+    top:-12px;
+    left:-10px;
+    background-color: var(--color-accent);
+    padding: 8px;
+}
+.testimonial::after{
+    content:"\f10e";
+    font-family: "FontAwesome";
+    position: absolute;
+    font-size: 2rem;
+    bottom:-12px;
+    right:-10px;
+    background-color: var(--color-accent);
+    padding: 8px;
+}
+.rating{
+    height: 10%;
+}
+.comment{
+    height: 60%;
+    font-family: 'Dancing Script';
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.name{
+    text-align: end;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap:10px;
+    font-weight: 500;
+}
+.name img{
+    width: 77px;
+    height: 77px;
+    object-fit: cover;
+    border-radius: 100px;
+    
+}
+.testimonial :is(.rating, .comment){
+    margin-bottom: 1.5rem;
+}
+.footer{
+    background-color: var(--color-primary);
+    color:var(--color-accent);
+    padding: 2.8rem 1rem;
+    font-size: 1.2rem;
+}
+.footer a{
+    color:var(--color-accent);
+}
+.flex-container{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap:2rem;
+}
+.footer :is(.logo,.contact,.social-media){
+    flex:1;
+}
+.footer :is(h3,h2,li){
+    margin: 10px 0;
+}
+.footer h4{
+    margin-bottom: 15px;
+}
+.social-media a{
+    margin: 0 5px;
+}
+/* About Section */
+.about .hero{
+    background-image: var(--Image-About-Banner);
+}
+.about .hero{
+    align-items: flex-end;
+}
+.about .hero-desc{
+    align-items: flex-start;
+    padding: 7rem 4.1rem;
+}
+.about .hero-desc > h1{
+    font-size:3.2rem;
+}
+/* About - Info */
+.info h3{
+    margin-bottom: 2rem;
+    color: var(--color-highlight);
+    font-family: var(--font-hightlight);
+    font-size: 3rem;
+}
+/* Gallery */
+.gallery{
+    width: 90%;
+    margin: 2.3rem auto;
+}
+.gallery-flex{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap:20px;
+}
+.gallery-item{
+    width:300px;
+    border-radius: 10px;
+}
+.gallery-item img{
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+}
+.gallery-item:hover{
+    opacity: 0.9;
+}
+/* Team */
+.team .member{
+    display:flex;
+    padding:1rem;
+    gap: 2rem;
+    margin: 2.3rem auto;
+}
+.team .member:nth-child(odd){
+    flex-direction: row-reverse;
+}
+.member img{
+    width:410px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+.member :is(h2,h3,p){
+    margin-bottom: 1.4rem;
+}
+.member h2{
+    font-weight: 600;
+    font-family: var(--font-heading);
+}
+.member h3{
+    font-family: var(--font-hightlight);
+    color:var(--color-highlight);
+    font-size: 1.8rem;
+}
+.member p{
+    text-align: justify;
+}
+/* Contact Section */
+.contact .hero{
+    background-image: var(--Image-Contact-Banner);
+}
+.contact .hero{
+    align-items: flex-end;
+}
+.contact .hero-desc{
+    align-items: flex-start;
+    padding: 7rem 4.1rem;
+}
+.contact .hero-desc > h1{
+    font-size:3.2rem;
+}
+.contact-container p{
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.contact-container textarea{
+    height: 500px;
+}
+.contact-container input:focus,
+.contact-container textarea:focus{
+    outline: 0;
+}
+.form-group{
+    margin: 2rem 0;
+}
+.contact-container input,
+.contact-container textarea{
+    border: none;
+    border-bottom: 1px solid #333;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    padding-bottom: 1rem;
+}
+.contact-container  textarea{
+    height:200px;
+}
+/* .contact-container .btn{
+    width: 40%;
+    margin: 0 auto;
+} */
+.contact-container input:focus,
+.contact-container textarea:focus{
+    outline:0;
+}
+@keyframes appearleft{
+    0%{
+        transform: translateX(-6rem);
+        opacity: 0;
+    }
+    80%{
+        transform: translateX(1.5rem);
+        opacity: 0.5;
+    }
+    100%{
+        transform: translateX(0rem);
+        opacity: 1;
+    }
+}
+@keyframes appearright{
+    0%{
+        transform: translateX(6rem);
+        opacity: 0;
+    }
+    80%{
+        transform: translateX(2rem);
+        opacity: 0.5;
+    }
+    100%{
+        transform: translateX(0rem);
+        opacity: 1;
+    }
+}
+@keyframes fadein{
+    0%{
+        scale:0.2;
+        opacity: 0;
+    }
+    80%{
+        opacity: 0.2;
+    }
+    100%{
+        scale:(1);
+        opacity: 1;
+    }
+}
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(100px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+@keyframes textfade{
+    from{
+        opacity: 0;
+        transform: scale(0.95);
+        filter: blur(10px);
+    }
+    to{
+        opacity: 1;
+        transform:scale(1);
+        filter: blur(0px);
+    }
+}
